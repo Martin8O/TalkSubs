@@ -14,6 +14,7 @@ const job = (id: string, over: Partial<Job> = {}): Job => ({
   attempts: 0,
   error: null,
   note: null,
+  not_english: null,
   project_file: null,
   progress: null,
   engine: "parakeet",

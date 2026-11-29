@@ -33,7 +33,7 @@ CUSTOM_ID: Final = r"^my-[a-z0-9]+(-[a-z0-9]+)*$"  # the user's own types; minte
 MIN_SPAN_MS: Final = 200  # between a type's shortest and longest subtitle, and after a lead-in: a frame or more
 DEFAULT: Final = "cz-template"
 # Bump when the segmenter's behaviour changes, so stored tracks are recognised as stale.
-SEGMENTER_VERSION: Final = 2  # 2: cue words tidied (fillers, window capitals), tidy.py
+SEGMENTER_VERSION: Final = 3  # 2: cue words tidied (fillers, window capitals), tidy.py; 3: "or?" ends a sentence
 
 Severity = Literal["hard", "soft"]
 

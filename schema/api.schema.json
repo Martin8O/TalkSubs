@@ -494,6 +494,17 @@
      ],
      "default": null
     },
+    "not_english": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/NotEnglish"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
     "project_file": {
      "anyOf": [
       {
@@ -561,6 +572,7 @@
     "attempts",
     "error",
     "note",
+    "not_english",
     "project_file",
     "progress",
     "engine",
@@ -1159,6 +1171,28 @@
     "free_bytes"
    ],
    "title": "ModelsInfo",
+   "type": "object"
+  },
+  "NotEnglish": {
+   "additionalProperties": false,
+   "description": "What to tell the user about a finished job whose speech did not all sound like English.",
+   "properties": {
+    "kind": {
+     "enum": [
+      "mostly",
+      "partly"
+     ],
+     "type": "string"
+    },
+    "percent": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "kind",
+    "percent"
+   ],
+   "title": "NotEnglish",
    "type": "object"
   },
   "PausedEvent": {

@@ -524,7 +524,7 @@ def cpu_smoke(pkg: Path, env: dict[str, str]) -> list[str]:
         server.wait(30)
     if status.get("app") != "parakeet-stt":
         return [f"the packaged app's server answered something else: {status}"]
-    print(f"smoke: the packaged app's server starts and answers (version {status.get('version', '?')})")
+    print(f"smoke: the packaged app's server starts and answers (version {status.get('app_version', '?')})")
     return []
 
 

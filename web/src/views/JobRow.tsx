@@ -146,6 +146,9 @@ export function JobRow({ job, settings, machine = null }: Props) {
       )}
       {job.state === "failed" && job.error && <p className="msg msg-error">{job.error}</p>}
       {job.state === "done" && job.note && <p className="msg msg-note">{job.note}</p>}
+      {job.state === "done" && job.not_english && (
+        <p className="msg msg-note msg-language">{S.job.notEnglish[job.not_english.kind](job.not_english.percent)}</p>
+      )}
       {job.state === "queued" && job.attempts > 0 && <p className="row-detail">{S.job.attempts(job.attempts)}</p>}
       {job.state === "queued" && estimateS(machine, job.media_s) !== null && (
         <p className="row-detail detail-estimate">

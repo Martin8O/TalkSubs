@@ -464,6 +464,7 @@ export interface Job {
   attempts: number;
   error: string | null;
   note: string | null;
+  not_english: NotEnglish | null;
   project_file: string | null;
   progress: JobProgress | null;
   engine: string;
@@ -499,6 +500,16 @@ export interface LinkSource {
   shown: string;
   had_video: boolean;
   frame_rate: string | null;
+}
+/**
+ * What to tell the user about a finished job whose speech did not all sound like English.
+ *
+ * This interface was referenced by `ApiContract`'s JSON-Schema
+ * via the `definition` "NotEnglish".
+ */
+export interface NotEnglish {
+  kind: "mostly" | "partly";
+  percent: number;
 }
 /**
  * This interface was referenced by `ApiContract`'s JSON-Schema

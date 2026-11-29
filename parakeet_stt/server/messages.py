@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, RootModel
 
 from parakeet_stt import models, presets
 from parakeet_stt.engines import DEFAULT as DEFAULT_ENGINE
+from parakeet_stt.language_check import NotEnglish
 from parakeet_stt.pipeline import Phase
 from parakeet_stt.presets import Preset
 from parakeet_stt.rules import Violation
@@ -101,6 +102,7 @@ class Job(_Model):
     attempts: int = 0  # starts so far; a job interrupted again and again stops being retried
     error: str | None = None  # why it failed
     note: str | None = None  # something to know about a job that succeeded (e.g. subtitles could not be made)
+    not_english: NotEnglish | None = None  # the speech did not (all) sound like English
     project_file: str | None = None  # file name inside the job's folder once done
     progress: JobProgress | None = None  # live only: always stored as null in the queue file
     engine: str = DEFAULT_ENGINE  # the recognition engine chosen when the job was added

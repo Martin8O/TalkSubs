@@ -2,7 +2,8 @@
 
 What it does depends on the media file's name: `slow*` reports progress for ~1.5 s, `hold*` until it is
 cancelled, `crash*` dies,
-`busy*` says the GPU is in use, `error*` reports an error, `hang*` ignores cancel. Anything else is quick.
+`busy*` says the GPU is in use, `error*` reports an error, `hang*` ignores cancel, `foreign*` finishes with a
+"not English" warning. Anything else is quick.
 Checkpoints (sealed like the real one, holding just the mode's name): `hold*`, `crash*`, `busy*`, `error*` leave one;
 `crashonce*` / `memoryonce*` die / find the GPU memory full unless their own checkpoint says they already did,
 so they finish only when the runner kept it; `memory*` always finds the GPU memory full; `diskonce*` finds the
@@ -114,7 +115,10 @@ def job(spec: dict[str, Any], name: str, cancelled: threading.Event) -> int:  # 
     real = os.environ.get("FAKE_WORKER_PROJECT")  # a real project file, for tests that export the result
     out.write_bytes(vault.seal(Path(real).read_bytes() if real else b"{}", Role.PROJECT))
     timing = {"fixed_s": 2.0, "work_s": 6.0, "media_s": 120.0, "resumed": False}
-    send({"t": "done", "project_file": out.name, "device": "cpu", "card": None, "timing": timing})
+    done: dict[str, object] = {"t": "done", "project_file": out.name, "device": "cpu", "card": None, "timing": timing}
+    if name.startswith("foreign"):  # the speech did not sound like English
+        done["not_english"] = {"kind": "mostly", "percent": 97}
+    send(done)
     return 0
 
 

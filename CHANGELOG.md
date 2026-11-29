@@ -2,6 +2,18 @@
 
 All notable changes to this project are listed here, one entry per version.
 
+## 1.2.0 — 2026-11-29
+
+### New
+- A finished lecture whose speech does not sound like English says so: when most of it is in another language
+  ("the subtitles are probably wrong"), or when part of it is (an interpreter, or very unclear sound: "those parts
+  may be missing"). The command line prints the same warning.
+
+### Changed
+- A subtitle or a line no longer ends on "and", "but", "or", "because", "if" or "than"; the word starts the next one
+  instead (contributed by phiamo). Subtitles you edited keep their text; the editor may now point out such endings
+  in them. A question ending on such a word ("…, or?") still counts as the end of a sentence.
+
 ## 1.1.0 — 2026-11-20
 
 ### New

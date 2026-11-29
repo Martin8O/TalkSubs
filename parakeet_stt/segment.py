@@ -83,7 +83,8 @@ class Segmenter:
         bare = presets.bare(w.text)
         return _W(
             text=w.text, start=w.start_ms, end=w.end_ms, bare=bare, punct=bool(w.text) and not w.text[-1].isalnum(),
-            sentence_end=core.endswith(_SENTENCE_END) and bare not in self.lang.no_break_after,
+            # a listed word before a full stop is an abbreviation ("Mr."); before ? or ! it ends the sentence ("or?")
+            sentence_end=core.endswith(_SENTENCE_END) and (bare not in self.lang.no_break_after or core[-1:] in "?!"),
             clause_end=core.endswith(_CLAUSE_END), capital=w.text[:1].isupper() and bare not in self.lang.not_names,
         )  # fmt: skip
 

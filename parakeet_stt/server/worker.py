@@ -19,8 +19,9 @@ from typing import Annotated, Literal, TextIO
 
 from pydantic import BaseModel, Field, ValidationError
 
-from parakeet_stt import machine
+from parakeet_stt import language_check, machine
 from parakeet_stt.cancel import CancelToken
+from parakeet_stt.language_check import NotEnglish
 from parakeet_stt.pipeline import Phase, Progress
 from parakeet_stt.presets import Preset
 from parakeet_stt.speed import Benchmark, JobTiming
@@ -86,6 +87,7 @@ class DoneMsg(BaseModel):
     t: Literal["done"] = "done"
     project_file: str
     note: str | None = None
+    not_english: NotEnglish | None = None
     device: str | None = None  # where it ran ("cuda" / "cpu") and on which card: the speed it is filed under
     card: str | None = None
     timing: JobTiming | None = None
@@ -238,7 +240,8 @@ def run(  # noqa: PLR0911 - one outcome message for each way a job can end
         out.send(ErrorMsg(message=str(exc)))
         return
     timing = _timing(on_progress, result.document.media.decoded_ms / 1000, result.stats.resumed)
-    out.send(DoneMsg(project_file=out_path.name, note=note, device=here.device, card=here.card, timing=timing))
+    out.send(DoneMsg(project_file=out_path.name, note=note, not_english=language_check.check(result.document),
+                     device=here.device, card=here.card, timing=timing))  # fmt: skip
 
 
 class _Reporter:

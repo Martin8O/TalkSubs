@@ -660,7 +660,8 @@ class Runner:
     def _start(self, job: Job) -> bool:
         out_dir = self._job_dir(job)
         job = self._replace(job, state="running", attempts=job.attempts + 1, started_at=self.clock(),
-                            finished_at=None, error=None, note=None, project_file=None, progress=None)  # fmt: skip
+                            finished_at=None, error=None, note=None, not_english=None, project_file=None,
+                            progress=None)  # fmt: skip
         kept = job.source if isinstance(job.source, (UploadSource, LinkSource)) else None
         spec = JobSpec(source=job.source.path, out_dir=str(out_dir), stem=uploads.stem_of(job.name), engine=job.engine,
                        data_dir=str(self.data_dir), had_video=kept.had_video if kept and kept.had_video else None,
@@ -765,7 +766,7 @@ class Runner:
         if isinstance(out, DoneMsg):
             ckpt.clear(self._job_dir(job))  # the worker deletes it; a stray one must not outlive the job
             job = self._finish(job, "done")
-            job = self._replace(job, project_file=out.project_file, note=out.note)
+            job = self._replace(job, project_file=out.project_file, note=out.note, not_english=out.not_english)
             timing = out.timing
             if timing is not None and out.device is not None and not timing.resumed:
                 self._keep_speed(out.device, out.card, lambda e: speed.with_job(e, timing))

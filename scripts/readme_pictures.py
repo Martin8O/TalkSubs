@@ -71,6 +71,7 @@ $s.Dispose()
 def sample() -> Path:
     wav = WORK / "evening-talk.wav"
     text, script = WORK / "talk.txt", WORK / "speak.ps1"
+    WORK.mkdir(parents=True, exist_ok=True)  # a cleaned cache has no folder yet
     if wav.is_file() and text.is_file() and text.read_text(encoding="utf-8") == TALK:
         return wav  # spoken from the same text before
     text.unlink(missing_ok=True)  # written again only once the sound is whole: a broken run is never reused

@@ -1,7 +1,7 @@
 {
   "name": "parakeet-stt-web",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "The TalkSubs window (React + Vite). Built into parakeet_stt/server/static by scripts/web_check.py build.",
   "type": "module",
   "devDependencies": {

@@ -15,10 +15,23 @@ from typing import TextIO
 
 from pydantic import ValidationError
 
-from parakeet_stt import blobserve, engines, export, glossary, media, models, presets, project, subtitles, vault
+from parakeet_stt import (
+    blobserve,
+    engines,
+    export,
+    glossary,
+    language_check,
+    media,
+    models,
+    presets,
+    project,
+    subtitles,
+    vault,
+)
 from parakeet_stt.cancel import Cancelled, CancelToken
 from parakeet_stt.engines.base import EngineError
 from parakeet_stt.pipeline import Progress, transcribe_file
+from parakeet_stt.transcript import Document
 
 EXIT_OK, EXIT_USAGE, EXIT_ENGINE, EXIT_CANCELLED = 0, 2, 3, 130
 
@@ -219,10 +232,25 @@ def _transcribe(args: argparse.Namespace) -> int:
     )
     for r in reports:
         print(r.line(), file=sys.stderr)
+    _say_if_not_english(doc)
     print(out_json)
     for path in outputs:
         print(path)
     return EXIT_OK
+
+
+_NOT_ENGLISH = {
+    "mostly": "Warning: this recording does not seem to be in English ({}% of the speech did not sound like it); "
+    "the subtitles are probably wrong.",
+    "partly": "Note: {}% of the speech did not sound like English (another language, an interpreter or unclear "
+    "sound); those parts may be missing from the subtitles.",
+}
+
+
+def _say_if_not_english(doc: Document) -> None:
+    heard = language_check.check(doc)
+    if heard is not None:
+        print(_NOT_ENGLISH[heard.kind].format(heard.percent), file=sys.stderr)
 
 
 def _export(args: argparse.Namespace) -> int:

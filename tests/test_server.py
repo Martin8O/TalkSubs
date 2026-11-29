@@ -107,6 +107,18 @@ def test_two_jobs_run_in_order_with_progress_over_websocket(
     assert all(j.progress is None for j in stored.jobs)  # live progress is never written
 
 
+def test_a_not_english_warning_reaches_the_job_and_the_queue_file(
+    client: TestClient, make_clip: MakeClip, data: Path
+) -> None:
+    a, b = add(client, make_clip("foreign-a.wav", seconds=1)), add(client, make_clip("quick-b.wav", seconds=1))
+    wait(lambda: state_of(client, b["id"]) == "done")
+    done = {j["id"]: j for j in jobs(client)}
+    assert done[a["id"]]["not_english"] == {"kind": "mostly", "percent": 97}
+    assert done[b["id"]]["not_english"] is None
+    stored = QueueFile.model_validate_json(unsealed(data / "queue.json", Role.QUEUE))
+    assert [j.not_english.kind if j.not_english else None for j in stored.jobs] == ["mostly", None]
+
+
 def test_cancel_mid_job_stops_it_and_the_next_one_starts(client: TestClient, make_clip: MakeClip, data: Path) -> None:
     clips = make_clip("hold-a.wav", seconds=1), make_clip("quick-b.wav", seconds=1)  # both made before any job
     a, b = add(client, clips[0]), add(client, clips[1])

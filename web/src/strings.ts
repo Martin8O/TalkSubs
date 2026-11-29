@@ -181,6 +181,14 @@ const en = {
     attempts: (n: number): string => `Started ${n} times`,
     estimate: (t: string): string => `takes about ${t}`,
     estimateSoon: "takes less than a minute",
+    notEnglish: {
+      mostly: (pct: number): string =>
+        `This recording does not seem to be in English (${pct} % of the speech did not sound like it). ` +
+        "The app recognises English only, so these subtitles are probably wrong.",
+      partly: (pct: number): string =>
+        `About ${pct} % of the speech did not sound like English: another language (an interpreter?) or ` +
+        "unclear sound. Those parts may be missing from the subtitles.",
+    },
   },
   preview: {
     waiting: "Preview waiting to be prepared",
@@ -1021,6 +1029,14 @@ const cs: Strings = {
     attempts: (n) => `Spuštěno ${n}×`,
     estimate: (t) => `potrvá asi ${t}`,
     estimateSoon: "potrvá méně než minutu",
+    notEnglish: {
+      mostly: (pct) =>
+        `Tato nahrávka asi není anglicky (${pct} % řeči neznělo anglicky). ` +
+        "Aplikace rozpoznává jen angličtinu, takže titulky budou nejspíš špatně.",
+      partly: (pct) =>
+        `Asi ${pct} % řeči neznělo anglicky: jiný jazyk (tlumočník?) nebo nezřetelný zvuk. ` +
+        "Tyto části mohou v titulcích chybět.",
+    },
   },
   preview: {
     waiting: "Náhled čeká na přípravu",
